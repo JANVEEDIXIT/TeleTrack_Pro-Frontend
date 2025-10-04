@@ -1,0 +1,54 @@
+$sidebar-bg: #5a2d81;
+
+.main-content-bg {
+  background-color: #f6f2f2;
+}
+
+.tb-container {
+  display: flex;
+  flex-direction: column;
+  margin: 20px 20px 0px 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+
+  .tb-data-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: black;
+    font-size: large;
+    padding: 10px;
+    border-bottom: 1px solid e0e0e0;
+
+    button {
+      background-color: blue;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+  }
+
+  table {
+    border-collapse: collapse;
+
+    th,
+    td {
+      border-bottom: 1px solid #e0e0e0;
+      padding: 12px;
+    }
+
+    .tb-th-row {
+      background-color: #e0e0e0;
+      text-align: left;
+      font-weight: normal !important;
+    }
+
+    .hindi-name {
+      font-weight: normal;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  }
+}
