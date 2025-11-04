@@ -1,8 +1,17 @@
 import "../../styles/tableLayout.scss";
+import Pagination from "../Pagination/Pagination";
 
-export function TableLayout({ title, columns, data }) {
+export function TableLayout({
+  title,
+  columns,
+  data,
+  currentPage,
+  setCurrentPage,
+  totalPageCount,
+  totalCount,
+}) {
   return (
-    <div className="main-content-bg">
+    <>
       <div className="tb-container">
         <div className="tb-data-heading">
           <p>{title}</p>
@@ -18,7 +27,12 @@ export function TableLayout({ title, columns, data }) {
           </thead>
           <tbody>
             {data.map((row, i) => (
-              <tr className="tb-td-row" key={i}>
+              <tr
+                className={
+                  title === "Countries" ? "tb-td-row-country" : "tb-td-row"
+                }
+                key={i}
+              >
                 {columns.map((col, j) => (
                   <td key={j}>
                     {typeof col.accessor === "function"
@@ -30,7 +44,13 @@ export function TableLayout({ title, columns, data }) {
             ))}
           </tbody>
         </table>
+        <Pagination
+          currentPage={currentPage}
+          totalPageCount={totalPageCount}
+          setCurrentPage={setCurrentPage}
+          totalCount={totalCount}
+        />
       </div>
-    </div>
+    </>
   );
 }

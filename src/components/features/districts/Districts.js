@@ -4,19 +4,25 @@ import { fetchDistricts } from "./districtApi";
 
 export default function Districts() {
   const [data, setData] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalCount, setTotalCount] = useState("");
+  const [totalPageCount, setTotalPageCount] = useState("");
 
   useEffect(() => {
     const getDistricts = async () => {
       try {
-        const res = await fetchDistricts();
-        setData(res.details || []);
+        const res = await fetchDistricts(currentPage);
+        setData(res.data.details || []);
+        setTotalCount(res.headers.totalCount);
+        setTotalPageCount(res.headers.totalPageCount);
+        console.log("total page count is:", totalPageCount);
       } catch (error) {
         console.error("Error fetching districts :", error);
       }
     };
 
     getDistricts();
-  }, []);
+  }, [currentPage]);
 
   useEffect(() => {
     console.log(data);
@@ -39,5 +45,15 @@ export default function Districts() {
     { header: "action", accessor: ":" },
   ];
 
-  return <TableLayout title="District" columns={columns} data={data} />;
+  return (
+    <TableLayout
+      title="District"
+      columns={columns}
+      data={data}
+      currentPage={currentPage}
+      setCurrentPage={setCurrentPage}
+      totalCount={totalCount}
+      totalPageCount={totalPageCount}
+    />
+  );
 }

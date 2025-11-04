@@ -14,6 +14,11 @@ export default function Sidebar() {
         />
         <ul className="sb-nav-list">
           <li>
+            <NavLink className="sb-nav-item" to={"/"}>
+              Dashboard
+            </NavLink>
+          </li>
+          <li>
             <NavLink className="sb-nav-item" to={"/countries"}>
               Countries
             </NavLink>

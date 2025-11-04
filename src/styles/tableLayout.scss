@@ -1,15 +1,13 @@
 $sidebar-bg: #5a2d81;
 
-.main-content-bg {
-  background-color: #f6f2f2;
-}
-
 .tb-container {
   display: flex;
   flex-direction: column;
   margin: 20px 20px 0px 20px;
   border: 1px solid #e0e0e0;
   border-radius: 5px;
+  margin-bottom: 10px;
+  background-color: #f8f9fa;
 
   .tb-data-heading {
     display: flex;
@@ -30,25 +28,32 @@ $sidebar-bg: #5a2d81;
     }
   }
 
-  table {
+  .data-table {
+    width: 100%;
     border-collapse: collapse;
 
-    th,
-    td {
-      border-bottom: 1px solid #e0e0e0;
-      padding: 12px;
-    }
-
     .tb-th-row {
-      background-color: #e0e0e0;
-      text-align: left;
-      font-weight: normal !important;
+      th {
+        background-color: #e0e0e0;
+        text-align: left;
+        font-weight: 500;
+        border-bottom: 1px solid #e0e0e0;
+        padding: 16px 20px;
+      }
     }
 
-    .hindi-name {
-      font-weight: normal;
-      font-size: 0.9rem;
-      color: #555;
+    .tb-td-row-country {
+      td {
+        padding: 12px 20px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+    }
+
+    .tb-td-row {
+      td {
+        padding-left: 18px;
+        border-bottom: 1px solid #e0e0e0;
+      }
     }
   }
 }

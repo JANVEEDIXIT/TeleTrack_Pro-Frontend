@@ -7,10 +7,13 @@ $sidebar-bg: #5a2d81;
   display: flex;
   height: 100vh;
   width: 100%;
+  overflow: hidden;
 
   .sidebar {
     width: $sidebar-width;
+    position: fixed;
     background-color: $sidebar-bg;
+    height: 100vh;
 
     .logo-img {
       padding: 5px;
@@ -49,6 +52,8 @@ $sidebar-bg: #5a2d81;
     display: flex;
     flex-direction: column;
     flex: 1;
+    margin-left: $sidebar-width;
+    overflow-y: auto;
   }
 
   .header {
@@ -76,6 +81,6 @@ $sidebar-bg: #5a2d81;
 
   .main-content {
     flex: 1;
-    background-color: $bg-light;
+    background-color: #f6f2f2;
   }
 }
